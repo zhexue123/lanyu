@@ -63,8 +63,73 @@
     <a id="notice" href="credits.html" target="_blank" rel="noopener noreferrer">作品与组件说明</a>
   </section>
 </main>
-<script src="surface.d9fc0140ab1a774f.js"></script>
-<script src="godot.e651ac1daf5857f3.js"></script>
-<script src="blue.6c10e0271ae269d3.js"></script>
+
+
+
+<script>
+/* Resolve the release once per navigation, never in the middle of a scene. */
+(function () {
+  'use strict';
+  var local={"schema":1,"stamp":1798447684490,"effects":"surface.d9fc0140ab1a774f.js","core":"godot.b92c739d9c4ea369.js","game":"blue.12f89c6210eaa648.js","theme":"room.e9952132e8ba43ae.css","cover":"window.422e6ea701aa9dc3.png","shell":"03283fe6835cb350"}, picked=false, failed=false;
+  function item(id){return document.getElementById(id);}
+  function clean(v){
+    return v && v.schema===1 && typeof v.stamp==='number' && isFinite(v.stamp) &&
+      v.stamp>=local.stamp && /^[a-f0-9]{16}$/.test(v.shell) &&
+      /^surface\.[a-f0-9]{16}\.js$/.test(v.effects) && /^godot\.[a-f0-9]{16}\.js$/.test(v.core) &&
+      /^blue\.[a-f0-9]{16}\.js$/.test(v.game) && /^room\.[a-f0-9]{16}\.css$/.test(v.theme) &&
+      /^window\.[a-f0-9]{16}\.png$/.test(v.cover) &&
+      [v.effects,v.core,v.game,v.theme,v.cover,v.shell].every(function(x){return typeof x==='string' && !/[\r\n]/.test(x);});
+  }
+  var marker=/([?&])bf_open=\d+(&|$)/;
+  var reentered=marker.test(location.search);
+  if(reentered && history.replaceState){
+    try {
+      var qs=location.search.replace(marker,function(all,b,e){return e?b:'';});
+      history.replaceState(history.state,'',location.pathname+qs+location.hash);
+    } catch(e){}
+  }
+  function refresh(stamp){
+    var url=location.pathname+location.search+(location.search?'&':'?')+'bf_open='+stamp+location.hash;
+    location.replace(url);
+  }
+  function problem(){
+    if(failed)return;
+    failed=true;
+    if(!reentered && navigator.onLine!==false && location.protocol!=='file:'){
+      refresh(Date.now());return;
+    }
+    item('phase').textContent='游戏启动文件没有打开';
+    item('hint').textContent=navigator.onLine===false?'恢复联网后请重试。':'请重试，或把网址粘贴到手机或电脑的系统浏览器。';
+    item('track').hidden=true;
+    item('volume').textContent=item('amount').textContent='';
+    item('again').hidden=false;
+    item('again').onclick=function(){refresh(Date.now());};
+  }
+  function launch(v){
+    if(picked)return;
+    picked=true;clearTimeout(timer);
+    if(!clean(v))v=local;
+    if(v.shell!==local.shell && !reentered){refresh(v.stamp);return;}
+    document.documentElement.setAttribute('data-release',v.game.split('.')[1]);
+    if(v.theme!==local.theme)document.querySelector('link[rel="stylesheet"]').href=v.theme;
+    if(v.cover!==local.cover)item('photo').src=v.cover;
+    var remain=3;
+    function ready(){
+      if(--remain===0 && (typeof Engine==='undefined'||!window.BlueFeather))problem();
+    }
+    [v.effects,v.core,v.game].forEach(function(file){
+      var go=document.createElement('script');
+      go.async=false;go.onload=ready;go.onerror=problem;go.src=file;
+      document.body.appendChild(go);
+    });
+  }
+  var timer=setTimeout(function(){launch(local);},2200);
+  if(location.protocol==='file:'||!window.fetch){launch(local);return;}
+  fetch('./current.json?visit='+Date.now(),{cache:'no-store',credentials:'omit',redirect:'error'}).then(function(r){
+    if(!r.ok)throw new Error('unavailable');
+    return r.json();
+  }).then(launch,function(){launch(local);});
+}());
+</script>
 </body>
 </html>
