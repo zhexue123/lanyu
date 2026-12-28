@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173e49">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="窗边的蓝羽 · 利兹与青鸟非官方二次创作游戏。走进生物教室与排练室，喂河豚、共读绘本、一起合奏。">
+<meta property="og:title" content="窗边的蓝羽">
+<meta property="og:description" content="等一等窗边的河豚，和霙一起读完这本绘本。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="window.422e6ea701aa9dc3.png">
+<link rel="license" href="credits.html">
+<title>窗边的蓝羽</title>
+<link rel="icon" href="window.svg" type="image/svg+xml">
+<link rel="manifest" href="room.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="room.b0c093f3bda2c09b.css">
+</head>
+<body>
+<main id="room">
+  <div id="playing">
+  <canvas id="canvas" tabindex="0" aria-label="窗边的蓝羽 · 生物教室与排练室" oncontextmenu="return false">请在支持 WebGL 2 的浏览器中打开。</canvas>
+  <output hidden id="fps" aria-label="绘制帧率"></output>
+  </div>
+  <section id="cover" aria-label="打开教室">
+    <img src="window.422e6ea701aa9dc3.png" alt="" draggable="false" fetchpriority="high" id="photo">
+    <div id="veil"></div>
+    <div id="identity">
+      <h1>窗边的蓝羽</h1>
+      <div id="subtitle"><i></i><span>生物教室　·　排练室</span>
+        <svg aria-hidden="true" viewBox="0 0 56 22"><path fill="currentColor" d="M1 19C25 16 39 2 54 2c-3 3-10 11-14 13l1-4-5 6c-6 3-14 5-23 3l3-2-10 2z"/><path d="M1 20Q31 15 49 5" fill="none" stroke="#65b8c5" stroke-width="1.2"/></svg>
+      </div>
+    </div>
+    <div id="dock">
+      <div id="metrics"><span id="phase" role="status">正在打开教室</span><output id="amount"></output></div>
+      <div id="track" role="progressbar" aria-label="资源加载" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+      <div id="foot"><span id="hint"></span><span id="volume"></span></div>
+      <button hidden type="button" id="again">重新打开</button>
+    </div>
+    <noscript>开启 JavaScript 后即可进入教室。</noscript>
+  </section>
+  <button hidden id="device" type="button" aria-label="选择设备和画面" aria-expanded="false" aria-controls="controls">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <g id="ds"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></g>
+      <g id="ms"><rect x="6" y="2" width="12" height="20" rx="2.6"/><path d="M11 19h2"/></g>
+    </svg>
+    <span id="mode"></span>
+  </button>
+  <div id="shade" hidden></div>
+  <section id="controls" aria-label="设备和画面" role="dialog" aria-modal="true" hidden>
+    <div class="head"><h2>设备与画面</h2><button id="close" aria-label="关闭" type="button">×</button></div>
+    <p id="choice"></p>
+    <div id="modes">
+      <button data-mode="auto">自动</button><button data-mode="mobile">触屏</button><button data-mode="desktop">键鼠</button>
+    </div>
+    <p id="desc"></p>
+    <button id="full" class="action" hidden>进入全屏</button>
+    <button id="meter" class="action">显示帧率</button>
+    <a id="notice" href="credits.html" target="_blank" rel="noopener noreferrer">作品与组件说明</a>
+  </section>
+</main>
+<script src="surface.9cb135c71ed03bc6.js"></script>
+<script src="godot.4c5a5cf673576e6c.js"></script>
+<script src="blue.9a77ec628b15dafc.js"></script>
+</body>
+</html>

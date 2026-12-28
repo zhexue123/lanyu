@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+ <defs>
+  <linearGradient id="sea" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#2e6480"/><stop offset=".73" stop-color="#5b9eaf"/><stop offset="1" stop-color="#91c7c1"/></linearGradient>
+  <linearGradient id="tip" x1=".6" y1="1" x2=".35" y2="0"><stop stop-color="#99dddf"/><stop offset="1" stop-color="#ffffef"/></linearGradient>
+ </defs>
+ <rect x="9" y="9" rx="58" width="238" height="238" fill="#d9ebeb"/>
+ <rect x="16" y="16" rx="51" width="224" height="224" fill="url(#sea)"/>
+ <path fill="#fbfdfa" opacity=".085" d="M23 134L203 28Q227 31 236 69L20 161Z"/>
+ <path fill="url(#tip)" d="M63 177C85 140 94 101 134 79L123 98C143 72 183 55 211 50C204 83 194 121 160 146L177 142Q154 169 103 175L111 169Q94 176 63 177"/>
+ <path fill="#78c2d1" d="M69 174Q161 137 209 53Q170 123 117 153L154 144Q137 156 107 162L91 169Z"/>
+ <path d="M41 203C69 161 148 139 183 90" fill="none" stroke="#fffcea" stroke-width="6" stroke-linecap="round"/>
+ <circle fill="#e4f4ed" cx="61" cy="96" r="6"/><circle fill="#f4ebbc" cx="83" cy="66" r="4"/>
+</svg>

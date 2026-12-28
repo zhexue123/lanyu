@@ -1,0 +1,95 @@
+*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:#143d4b;background:#183d45;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;border:0;touch-action:manipulation;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #e3a246;outline-offset:3px}
+button{background:none;padding:0}
+[hidden]{display:none!important}
+#room{position:fixed;inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#canvas,#cover,#veil,#photo,#shade{position:absolute;inset:0;width:100%;height:100%}
+#canvas{display:block;outline:0;touch-action:none}
+#cover{background:#aeccc2;transition:opacity .4s ease}
+#cover.enter{opacity:0;pointer-events:none}
+#photo{object-fit:cover;object-position:58% 39%}
+#veil{background:linear-gradient(90deg,#f7f8ebed 0%,#f8f8ebc7 22%,#f8f8ee00 58%),linear-gradient(0deg,#193e4120,transparent 33%)}
+#identity,#dock{position:absolute;left:7.2%;width:min(36%,440px)}
+#identity{top:21%}
+h1,h2{margin:0}
+h1{font:600 clamp(32px,min(5.2vw,10.5vh),69px)/1.3 "Songti SC","SimSun","Noto Serif CJK SC",serif;color:#123c50;letter-spacing:.16em;white-space:nowrap;text-shadow:0 1px #fefffb9e}
+#subtitle,#metrics,#foot,#device,.head,#modes{display:flex;align-items:center}
+#subtitle{gap:1.1em;margin-top:.68em;letter-spacing:.14em;font:500 clamp(14px,1.5vw,20px) "Songti SC","SimSun",serif;white-space:nowrap}
+#subtitle i{width:3.5em;height:2px;background:#317780}
+#subtitle svg{width:3.2em;height:1.4em;color:#328ca8}
+#dock{bottom:16%;font-weight:500}
+#metrics,#foot,.head{justify-content:space-between;gap:.55em}
+#metrics{font-size:1.063rem}
+#phase{letter-spacing:.055em}
+#amount{font-size:1.2rem}
+#track{height:6px;background:#2259662e;margin:12px 0;border-radius:7px;overflow:hidden}
+#fill{height:100%;width:100%;transform-origin:0 center;transform:scaleX(0);background:#1e717b;transition:transform .25s}
+#foot{color:#355c63;font-size:.91rem}
+#amount,#volume,#fps{font-variant-numeric:tabular-nums;white-space:nowrap}
+#again{background:#196773;color:white;padding:11px 28px;border-radius:25px;margin-top:15px}
+#device{position:absolute;top:clamp(9px,2vmin,24px);right:clamp(10px,2vmin,24px);min-width:44px;height:44px;justify-content:center;gap:.44rem;border-radius:24px;color:#fafffd;background:#143d4ed1;font-size:.95rem;padding:0 15px;box-shadow:0 1px 4px #28535012}
+#device svg{width:21px;height:21px}
+#device.small{padding:0;background:#163a499c}
+#device.small #mode,body.mobile #ds,body.desktop #ms{display:none}
+#device:hover{background:#143d4e}
+#shade{background:#0e2f3c54}
+#controls{position:absolute;right:clamp(10px,2vmin,24px);top:clamp(9px,2vmin,24px);width:min(350px,calc(100% - 20px));max-height:calc(100% - 24px);overflow:auto;border-radius:19px;padding:18px 21px;background:#fbfaf5;box-shadow:0 10px 60px #15333924}
+h2{font-size:1.25rem}
+#close{font:400 26px/1 system-ui;width:44px;height:44px;background:#e4efeb;border-radius:50%}
+#controls p{margin:.65em 0 1em}
+#modes{gap:7px}
+#modes button{flex:1;padding:12px 0;background:#e3efed;border-radius:13px}
+#modes button[aria-pressed=true]{color:#fff;background:#206d76}
+#controls #desc{font-size:.9125rem;color:#43646b;min-height:2.6em}
+.action{display:block;width:100%;border-top:1px solid #cadbd6;text-align:left;padding:13px 0}
+#notice{display:inline-block;font-size:.875rem;color:#356675;padding:9px 0}
+#fps{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);bottom:3px;background:#0c2b36d6;color:white;font-size:13px;line-height:1.4;border-radius:6px;padding:1px 8px}
+noscript{position:absolute;bottom:2%;left:7%}
+@media(orientation:portrait),(max-aspect-ratio:6/5){
+ #photo{object-position:72% 35%}
+ #veil{background:linear-gradient(#eff5e9cf,#eff5e976 22%,transparent 43%,transparent 61%,#153e4a40 72%,#143d4cea 97%)}
+ #identity{top:13%;width:100%;left:0;text-align:center}
+ h1{font-size:clamp(34px,11.1vw,62px);padding-left:.16em}
+ #subtitle{font-size:clamp(14px,3.9vw,18px);justify-content:center;margin-top:.5em;gap:.7em}
+ #dock{width:84%;left:8%;bottom:8.5%;color:#fbfdf7}
+ #track{background:#f1fbfc4d}
+ #fill{background:#a9e5dc}
+ #foot{color:#e1f2ed;font-size:.9rem}
+ #again{background:#effaf4;color:#0c4b59}
+}
+@media(min-aspect-ratio:2/1){#photo{object-position:60% 27%}}
+@media(max-height:500px) and (orientation:landscape){
+ #identity{top:15%}#dock{bottom:12%;width:41%}
+ #subtitle{gap:.58em}#metrics{font-size:1rem}#foot{font-size:.875rem}#track{margin:7px 0}
+ #identity,#dock{left:5%}#controls{padding:12px 17px}
+}
+@media(max-width:360px){#foot{flex-wrap:wrap;row-gap:1px}#metrics{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){#cover,#fill{transition:none}}
+
+/* Preserve the view of the fish and the face. The light travels on a composited layer
+   even when a WebAssembly startup task temporarily occupies the main thread. */
+#dock{width:min(53%,820px);bottom:13%;font-weight:500}
+#track{position:relative;height:8px;isolation:isolate;overflow:hidden;border-radius:8px;background:#36646b35;box-shadow:0 0 0 1px #ffffffe0}
+#metrics,#foot{font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #f7f9ee,0 0 8px #f7f9ee}
+#fill{background:linear-gradient(90deg,#145763,#197482 80%,#218996);will-change:transform;transition:transform .36s linear}
+#track::after{content:"";position:absolute;inset:0 auto 0 0;width:36%;border-radius:inherit;transform:translate3d(-110%,0,0);background:linear-gradient(90deg,transparent,#97ddd48c 33%,#dcffffe6 73%,#77bebfb3 88%,transparent);will-change:transform;animation:current 2.25s linear infinite;pointer-events:none}
+#track[data-phase="3"]::after,#track[data-phase="4"]::after{animation-duration:1.65s;width:40%}
+#track[data-phase="5"]::after{animation:none}
+#amount{font-size:1rem;letter-spacing:.04em}
+#volume{white-space:nowrap}
+@keyframes current{100%{transform:translate3d(306%,0,0)}}
+@media(orientation:portrait),(max-aspect-ratio:6/5){
+ #dock{width:89%;left:5.5%;bottom:8%}
+ #track{box-shadow:0 0 0 1px #f8fdf645;background:#ddf8ff45}
+ #fill{background:linear-gradient(90deg,#83d6ce,#c2f4e9)}
+ #metrics,#foot{text-shadow:0 1px 3px #133a43}
+ #track::after{background:linear-gradient(90deg,transparent,#dcfffa42 48%,#fffffff7 84%,transparent)}
+}
+@media(max-height:500px) and (orientation:landscape){#dock{bottom:10%;width:51%;left:5%}#track{height:7px;margin:8px 0}}
+@media(max-width:360px){#foot{font-size:.82rem}#amount{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){#track::after{animation:none}#fill{transition:none}}
+
+#playing{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden}
