@@ -70,7 +70,7 @@
 /* Resolve the release once per navigation, never in the middle of a scene. */
 (function () {
   'use strict';
-  var local={"schema":1,"stamp":1798451214699,"effects":"surface.d9fc0140ab1a774f.js","core":"godot.16e76e54cc942c18.js","game":"blue.bafcd8f07cf040dc.js","theme":"room.e9952132e8ba43ae.css","cover":"window.422e6ea701aa9dc3.png","shell":"03283fe6835cb350"}, picked=false, failed=false;
+  var local={"schema":1,"stamp":1798454378488,"effects":"surface.d9fc0140ab1a774f.js","core":"godot.16e76e54cc942c18.js","game":"blue.09ea1c9c46e5ebfc.js","theme":"room.e9952132e8ba43ae.css","cover":"window.422e6ea701aa9dc3.png","shell":"03283fe6835cb350","version":"K7","blocks":1}, picked=false, failed=false;
   function item(id){return document.getElementById(id);}
   function clean(v){
     return v && v.schema===1 && typeof v.stamp==='number' && isFinite(v.stamp) &&
@@ -80,6 +80,12 @@
       /^window\.[a-f0-9]{16}\.png$/.test(v.cover) &&
       [v.effects,v.core,v.game,v.theme,v.cover,v.shell].every(function(x){return typeof x==='string' && !/[\r\n]/.test(x);});
   }
+  // A verified local entry is a version floor when the CDN lags or times out.
+  var previous=null;
+  try {
+    previous=JSON.parse(localStorage.getItem('bluefeather-entry-v1:'+new URL('./',location.href).pathname));
+    if(!clean(previous)||previous.shell!==local.shell)previous=null;
+  }catch(e){previous=null;}
   var marker=/([?&])bf_open=\d+(&|$)/;
   var reentered=marker.test(location.search);
   if(reentered && history.replaceState){
@@ -108,7 +114,11 @@
   function launch(v){
     if(picked)return;
     picked=true;clearTimeout(timer);
-    if(!clean(v))v=local;
+    var checked=v!==local&&clean(v);
+    if(!checked)v=local;
+    if(previous && previous.stamp>v.stamp){v=previous;checked=false;}
+    document.documentElement.dataset.entry=JSON.stringify(v);
+    document.documentElement.dataset.checked=checked?'current':'fallback';
     if(v.shell!==local.shell && !reentered){refresh(v.stamp);return;}
     document.documentElement.setAttribute('data-release',v.game.split('.')[1]);
     if(v.theme!==local.theme)document.querySelector('link[rel="stylesheet"]').href=v.theme;
